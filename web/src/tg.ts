@@ -35,9 +35,9 @@ export function openExternal(url: string) {
 
 /** Ask once for permission so the bot can send status notifications (needed when opened via a direct link). */
 export function requestWriteAccess(): Promise<void> {
-  if (!atLeast('6.9') || localStorage.getItem('wl_write_access')) return Promise.resolve();
+  if (!atLeast('6.9') || localStorage.getItem('gd_write_access')) return Promise.resolve();
   return new Promise((resolve) => tg!.requestWriteAccess((granted) => {
-    if (granted) localStorage.setItem('wl_write_access', '1');
+    if (granted) localStorage.setItem('gd_write_access', '1');
     resolve();
   }));
 }

@@ -41,7 +41,7 @@ async function processUpdate(env: Env, u: Update) {
         });
       }
       return sendMessage(env, m.chat.id,
-        `👋 <b>Welcome to Worklance</b> — the free job board inside Telegram.\n\n` +
+        `👋 <b>Welcome to Gigdock</b> — the free job board inside Telegram.\n\n` +
         `🔎 <b>Looking for work?</b> Browse jobs and apply in seconds with your Telegram profile.\n` +
         `📢 <b>Hiring?</b> Post a job for free. Every post is reviewed by our team to keep the board scam-free.\n\n` +
         `No fees. No sign-up. Everything happens right here.`,
@@ -68,7 +68,7 @@ async function processUpdate(env: Env, u: Update) {
     default:
       if (m.chat.type !== 'private') return;
       return sendMessage(env, m.chat.id,
-        `<b>Worklance commands</b>\n/start — open the job board\n/post — post a job\n/my — your jobs & applications` +
+        `<b>Gigdock commands</b>\n/start — open the job board\n/post — post a job\n/my — your jobs & applications` +
         (isAdmin(env, m.from.id) ? `\n/pending — moderation queue` : ''));
   }
 }

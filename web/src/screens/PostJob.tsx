@@ -10,7 +10,7 @@ import { haptic, requestWriteAccess } from '../tg';
 const EMPTY: JobInput = {
   title: '', company: '', description: '', category: '', job_type: 'freelance', work_mode: 'remote', location: '', budget: '', skills: '',
 };
-const DRAFT_KEY = 'wl_job_draft';
+const DRAFT_KEY = 'gd_job_draft';
 
 export function PostJob({ id }: { id?: number }) {
   const nav = useNav();
@@ -72,7 +72,7 @@ export function PostJob({ id }: { id?: number }) {
     <div className="screen">
       <header className="hero">
         <h1>{editing ? 'Edit job' : 'Post a job'}</h1>
-        <p className="muted">Free forever. Our team reviews every post (usually within a few hours) to keep Worklance scam-free.</p>
+        <p className="muted">Free forever. Our team reviews every post (usually within a few hours) to keep Gigdock scam-free.</p>
       </header>
 
       <Field label="Job title *" counter={[form.title.length, 100]}>

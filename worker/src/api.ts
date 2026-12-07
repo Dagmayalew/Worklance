@@ -331,7 +331,7 @@ route('POST', '/applications/:id/status', async (c) => {
   const msg = messages[next];
   if (msg) {
     later(c, sendMessage(c.env, row.applicant_id, msg, {
-      inline_keyboard: [[webAppButton(next === 'rejected' ? 'Browse jobs' : 'Open Worklance', `${appUrl(c.env)}/?view=applications`)]],
+      inline_keyboard: [[webAppButton(next === 'rejected' ? 'Browse jobs' : 'Open Gigdock', `${appUrl(c.env)}/?view=applications`)]],
     }));
   }
   return json({ ...row, status: next });

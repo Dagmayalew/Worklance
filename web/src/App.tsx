@@ -96,8 +96,8 @@ export function App() {
   if (!hasAuth()) {
     return (
       <div className="screen center-screen">
-        <div className="logo">W</div>
-        <h1>Worklance</h1>
+        <div className="logo">G</div>
+        <h1>Gigdock</h1>
         <p className="muted">Free jobs & freelancers, right inside Telegram. Open this app from our Telegram bot to continue.</p>
         {import.meta.env.DEV && <p className="muted small">Local dev: append <code>?dev=1001</code> to the URL.</p>}
       </div>

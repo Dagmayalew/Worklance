@@ -61,11 +61,11 @@ export async function authenticate(req: Request, env: Env): Promise<TgUser> {
   if (h.startsWith('tma ')) {
     const u = await verifyInitData(h.slice(4), env.BOT_TOKEN);
     if (u) return u;
-    throw new HttpError(401, 'Session expired. Close and reopen Worklance.');
+    throw new HttpError(401, 'Session expired. Close and reopen Gigdock.');
   }
   if (env.DEV_AUTH === '1' && h.startsWith('dev ')) {
     const id = Number(h.slice(4));
     if (Number.isSafeInteger(id) && id > 0) return { id, first_name: `Dev ${id}`, username: `dev${id}` };
   }
-  throw new HttpError(401, 'Please open Worklance inside Telegram.');
+  throw new HttpError(401, 'Please open Gigdock inside Telegram.');
 }

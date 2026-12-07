@@ -1,5 +1,5 @@
 // One-time bot wiring after `npm run deploy`:
-//   BOT_TOKEN=... WEBHOOK_SECRET=... APP_URL=https://worklance.<you>.workers.dev npm run setup:bot
+//   BOT_TOKEN=... WEBHOOK_SECRET=... APP_URL=https://gigdock.<you>.workers.dev npm run setup:bot
 const { BOT_TOKEN, WEBHOOK_SECRET, APP_URL } = process.env;
 if (!BOT_TOKEN || !WEBHOOK_SECRET || !APP_URL) {
   console.error('Set BOT_TOKEN, WEBHOOK_SECRET and APP_URL (same values as the Worker secrets/vars).');
@@ -28,6 +28,6 @@ await call('setMyCommands', {
     { command: 'help', description: 'Help' },
   ],
 });
-await call('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Open Worklance', web_app: { url: `${base}/` } } });
+await call('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Open Gigdock', web_app: { url: `${base}/` } } });
 await call('setMyDescription', { description: 'Free job board inside Telegram. Post jobs, hire freelancers, apply in seconds. Every post is reviewed to keep it scam-free.' });
 await call('setMyShortDescription', { short_description: 'Free jobs & freelancers — reviewed, scam-free.' });

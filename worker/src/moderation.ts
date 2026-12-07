@@ -104,7 +104,7 @@ function channelText(job: Job, closedNote?: string): string {
 
 async function publishToChannel(env: Env, job: Job) {
   if (!env.CHANNEL_ID) return;
-  const markup = { inline_keyboard: [[urlButton('📝 Apply in Worklance', jobDeepLink(env, job.id))]] };
+  const markup = { inline_keyboard: [[urlButton('📝 Apply in Gigdock', jobDeepLink(env, job.id))]] };
   if (job.channel_message_id) {
     const ok = await editMessage(env, env.CHANNEL_ID, job.channel_message_id, channelText(job), markup);
     if (ok) return;
@@ -131,7 +131,7 @@ export async function approveJob(env: Env, jobId: number, admin: { id: number; n
   await Promise.all([
     finalizeReviewCards(env, job, `✅ <b>Approved</b> by ${esc(admin.name)}`),
     publishToChannel(env, job),
-    sendMessage(env, job.owner_id, `✅ Your job <b>${esc(job.title)}</b> is now live on Worklance. We'll ping you when people apply.`, {
+    sendMessage(env, job.owner_id, `✅ Your job <b>${esc(job.title)}</b> is now live on Gigdock. We'll ping you when people apply.`, {
       inline_keyboard: [[openJobButton(env, job.id, 'View job')]],
     }),
   ]);

@@ -1,4 +1,4 @@
-# Worklance
+# Gigdock
 
 A free hiring & freelancing platform that lives entirely inside Telegram, with no servers to run or pay for.
 
@@ -47,7 +47,7 @@ Built-in trust & safety:
    ```bash
    npm install
    npx wrangler login
-   npx wrangler d1 create worklance        # paste database_id into wrangler.toml
+   npx wrangler d1 create gigdock        # paste database_id into wrangler.toml
    npm run db:migrate                      # apply schema to the remote D1
    npx wrangler secret put BOT_TOKEN
    npx wrangler secret put WEBHOOK_SECRET  # any long random string
@@ -56,9 +56,9 @@ Built-in trust & safety:
 4. `npm run deploy`
 5. Wire the bot (webhook, commands, menu button):
    ```bash
-   BOT_TOKEN=... WEBHOOK_SECRET=... APP_URL=https://worklance.<you>.workers.dev npm run setup:bot
+   BOT_TOKEN=... WEBHOOK_SECRET=... APP_URL=https://gigdock.<you>.workers.dev npm run setup:bot
    ```
-6. Open your bot → **Open Worklance**.
+6. Open your bot → **Open Gigdock**.
 
 ## Local development
 
