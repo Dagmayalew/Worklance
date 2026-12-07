@@ -1,0 +1,36 @@
+name = "worklance"
+main = "worker/src/index.ts"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# Mini App (built by Vite) is served from the same Worker — one deploy, one URL.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/telegram/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "worklance"
+database_id = "REPLACE_WITH_YOUR_D1_ID" # `npx wrangler d1 create worklance`
+migrations_dir = "migrations"
+
+# Daily: expire jobs older than 30 days.
+[triggers]
+crons = ["17 3 * * *"]
+
+[vars]
+# Comma-separated Telegram user IDs that can moderate.
+ADMIN_IDS = ""
+# Optional: a group where moderation cards are posted (e.g. -1001234567890). Falls back to DMs to each admin.
+ADMIN_CHAT_ID = ""
+# Optional: public channel to auto-post approved jobs (e.g. @worklance_jobs). Bot must be an admin there.
+CHANNEL_ID = ""
+# Bot username without @, and the Mini App short name registered in BotFather (/newapp).
+BOT_USERNAME = ""
+APP_SHORT_NAME = ""
+# Public URL of this Worker, e.g. https://worklance.<you>.workers.dev
+APP_URL = ""
+
+# Secrets (never commit): `npx wrangler secret put BOT_TOKEN` and `npx wrangler secret put WEBHOOK_SECRET`
